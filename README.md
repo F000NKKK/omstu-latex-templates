@@ -37,3 +37,13 @@ GitHub Actions проверяет 7 типов документов. Для до
 ## Готовая ветка Overleaf
 
 [Скачать ZIP ветки overleaf](https://github.com/F000NKKK/omstu-latex-templates/archive/refs/heads/overleaf.zip). В ней включено ядро. Исходной веткой остаётся master. Снимок обновляется отдельно; используйте tools/export.py для экспорта последней локальной версии.
+
+## Наследование и минимальный вход
+
+```latex
+\documentclass[type=Thesis,profile=asoiu]{omstu-report}
+\input{config/metadata}
+\OmstuBuild
+```
+
+Типы наследуют состав страниц, профили наследуют правила оформления. См. [архитектуру и API](docs/architecture.md). В стандартном main.tex выбор типа вынесен в config/document-type.tex для совместимости с экспортом.
