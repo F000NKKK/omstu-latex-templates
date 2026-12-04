@@ -4,7 +4,7 @@
 \begin{document}
 \ReportFrontMatter
 \ReportIntroduction
-Цель работы — изучение типовых соединений звеньев и эквивалентных преобразований структурных схем.
+Цель работы — изучение типовых соединений звеньев и эквивалентных преобразований структурных схем по учебному пособию [1]. Программный расчёт приведён в приложении~\ref{app:code}.
 \section{Математическая модель}
 \subsection{Исходные данные}
 Параметры первого задания варианта 3 приведены в таблице~\ref{tab:params}, схема — на рисунке~\ref{fig:scheme}.
@@ -42,14 +42,14 @@ W_{\text{э}}(s)=\frac{K}{Ts+1-KK_{\text{ос}}}
 =\frac{0{,}2}{4s+1}.
 \end{equation}
 \section{Результаты расчёта}
-Переходная функция при единичном скачке:
-\begin{equation}
+Из передаточной функции~\eqref{eq:transfer} получаем переходную функцию~\eqref{eq:step} при единичном скачке:
+\begin{equation}\label{eq:step}
 h(t)=0{,}2(1-\exp(-t/4)).
 \end{equation}
 На рисунке~\ref{fig:step} приведён аналитически построенный график (не скриншот MATLAB).
 \begin{figure}[H]\centering
 \begin{tikzpicture}
-\begin{axis}[width=.9\linewidth,height=65mm,xlabel={$t$, с},ylabel={$h(t)$},scaled ticks=false,tick label style={font=\fontsize{12}{14}\selectfont},label style={font=\fontsize{12}{14}\selectfont},grid=major,xmin=0,xmax=25,ymin=0,ymax=.22]
+\begin{axis}[width=.9\linewidth,height=65mm,xlabel={$t$, с},ylabel={$h(t)$},scaled ticks=false,ytick={0,0.05,0.1,0.15,0.2},yticklabel style={/pgf/number format/fixed,/pgf/number format/use comma,/pgf/number format/precision=2},tick label style={font=\fontsize{12}{14}\selectfont},label style={font=\fontsize{12}{14}\selectfont},grid=major,xmin=0,xmax=25,ymin=0,ymax=.22]
 \addplot[black,thick,domain=0:25,samples=100]{.2*(1-exp(-x/4))};
 \end{axis}
 \end{tikzpicture}
@@ -58,10 +58,10 @@ h(t)=0{,}2(1-\exp(-t/4)).
 \ReportConclusion
 Эквивалентное звено имеет коэффициент передачи 0,2 и постоянную времени 4 с.
 \ReportSources
-\begin{enumerate}
-\item Денисова Л. А., Маркова М. П. Исследование систем автоматического управления в среде MATLAB/Simulink : учеб. пособие. – Омск : Изд-во ОмГТУ, 2021.
-\end{enumerate}
-\ReportAppendix{Пример программного расчёта}
+\begin{ReportReferenceList}
+\item Денисова, Л. А. Исследование систем автоматического управления в среде MATLAB/Simulink : учеб. пособие / Л. А. Денисова, М. П. Маркова ; Минобрнауки России, Ом. гос. техн. ун-т. – Омск : Изд-во ОмГТУ, 2021. – 1 CD-ROM (1,62 Мб). – ISBN 978-5-8149-3218-1.
+\end{ReportReferenceList}
+\ReportAppendix{Пример программного расчёта}\label{app:code}
 \begin{lstlisting}[language=Matlab]
 W = tf(0.2,[4 1]);
 step(W);

@@ -28,7 +28,7 @@
     \ReportIfFeatureTF{coursework-review}{}{\ReportIfFeatureTF{practice}{}{Тема: «\ReportField{topic}»\par}}%
     \edef\OmstuVariant{\ReportField{variant}}%
     \ifx\OmstuVariant\empty\else Вариант №~\OmstuVariant\par\fi
-    Пояснительная записка\par
+    \ReportIfFeatureTF{standalone-note}{}{Пояснительная записка\par}
     Шифр \ReportField{code}\par
     \ReportField{program}\par
   }%
