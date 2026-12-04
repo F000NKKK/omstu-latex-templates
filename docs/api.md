@@ -1,7 +1,20 @@
-# Интерфейс для генераторов
+# Настройка документов
 
-Универсальный контракт определён в [ядре](https://github.com/F000NKKK/gost-latex-framework/blob/master/docs/api.md). В расширении нет собственного реестра, типов или API метаданных.
+```latex
+\documentclass[type=Thesis,profile=asoiu]{omstu-report}
+\input{config/metadata}
+\ReportBuild
+```
 
-Выбор: `\documentclass[type=Thesis,profile=asoiu]{omstu-report}`. Далее `\input{config/metadata}` и `\ReportBuild`. Поля задаются через `\ReportSetup{...}`; пользовательские значения LaTeX должны экранироваться при генерации из обычного текста. Локальные content/*.tex перекрывают одноимённые общие заготовки. Официальные config/assignment.pdf и config/review.pdf имеют приоритет над текстовыми заготовками.
+Реквизиты задаются через `\ReportSetup{...}`. Значения полей содержат LaTeX; при генерации из обычного текста экранируйте специальные символы. Полный перечень полей и команд: [API фреймворка](https://github.com/F000NKKK/gost-latex-framework/blob/master/docs/api.md).
 
-Для приложения: `python3 core/tools/project.py export --type Thesis --profile asoiu --out dist` или `build`. Состав страниц и типы определяются ядром; ОмГТУ лишь расширяет Coursework страницей отзыва, оценочными полями и специфическим титульником. Courseproject наследует это изменение. Профиль asoiu добавляет кафедральные значения и правила пагинации/интервала.
+Файлы `content/*.tex` переопределяют стандартные страницы. PDF-бланки `config/assignment.pdf` и `config/review.pdf` имеют приоритет над текстовыми заготовками.
+
+Тип `Coursework` и его производные включают страницу отзыва. Профиль `asoiu` задаёт кафедральные реквизиты, интервал и отображение номеров страниц.
+
+Для автоматизации используйте CLI:
+
+```bash
+python3 core/tools/project.py export --type Thesis --profile asoiu --out dist
+python3 core/tools/project.py build --type Thesis --profile asoiu --out dist
+```

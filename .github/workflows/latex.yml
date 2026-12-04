@@ -1,7 +1,14 @@
-name: Compile academic document types
-on: [push, pull_request, workflow_dispatch]
+name: Build and publish templates
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: latex-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   compile:
     runs-on: ubuntu-latest
@@ -16,12 +23,41 @@ jobs:
           submodules: recursive
           persist-credentials: false
       - run: python3 core/tools/project.py build --type ${{ matrix.type }}
-      - if: matrix.type == 'Lab'
+      - run: python3 core/tools/project.py export --type ${{ matrix.type }}
+      - name: Compile laboratory example
+        if: matrix.type == 'Lab'
         run: latexmk -lualatex -halt-on-error -interaction=nonstopmode examples/lab-02.tex
+      - name: Prepare downloadable files
+        shell: bash
+        run: |
+          mkdir -p publish
+          cp dist/*.pdf dist/*.zip publish/
+          if [ "${{ matrix.type }}" = Lab ]; then cp lab-02.pdf publish/; fi
       - uses: actions/upload-artifact@v4
         with:
-          name: PDF-${{ matrix.type }}
-          path: |
-            dist/*.pdf
-            dist/*.log
-            lab-02.pdf
+          name: templates-${{ matrix.type }}
+          path: publish/
+          if-no-files-found: error
+  publish:
+    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    needs: compile
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: templates-*
+          merge-multiple: true
+          path: publish
+      - name: Publish compiled templates
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          tag="examples-${GITHUB_SHA:0:12}"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$tag" publish/* --clobber --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create "$tag" publish/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Compiled templates · ${GITHUB_SHA:0:12}" --notes "Automatically compiled from commit $GITHUB_SHA. PDF previews, laboratory example and portable Overleaf templates." --latest
+          fi
