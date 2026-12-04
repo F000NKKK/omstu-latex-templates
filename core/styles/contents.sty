@@ -1,0 +1,16 @@
+\RequirePackage{tocloft}
+\renewcommand{\cftsecfont}{\normalfont}
+\renewcommand{\cftsecpagefont}{\normalfont}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftsecindent}{0pt}
+\setlength{\cftsubsecindent}{2em}
+\setlength{\cftsubsubsecindent}{4em}
+\setlength{\cftsecnumwidth}{1.8em}
+\setlength{\cftsubsecnumwidth}{2.8em}
+\setlength{\cftsubsubsecnumwidth}{3.8em}
+\setlength{\cftbeforesecskip}{0pt}
+\setlength{\cftbeforesubsecskip}{0pt}
+\setcounter{tocdepth}{3}
+\setcounter{secnumdepth}{3}
+\newcommand{\ReportContents}{\clearpage\ReportCenteredHeading{Содержание}\csname @starttoc\endcsname{toc}\clearpage}
+\renewcommand{\tableofcontents}{\ReportContents}
