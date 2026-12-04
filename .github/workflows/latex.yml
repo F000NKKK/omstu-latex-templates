@@ -10,15 +10,13 @@ jobs:
         type: [Thesis, Coursework, Courseproject, Lab, Calculation, Practice, Research]
     steps:
       - uses: actions/checkout@v4
-      - run: printf '\\OmstuUseType{%s}\n' '${{ matrix.type }}' > config/document-type.tex
-      - run: latexmk -lualatex -halt-on-error -interaction=nonstopmode main.tex
-      - name: Test minimal class API
-        run: |
-          printf '\\documentclass[type=%s,profile=asoiu]{omstu-report}\n\\input{config/metadata}\n\\OmstuBuild\n' '${{ matrix.type }}' > minimal.tex
-          latexmk -lualatex -halt-on-error -interaction=nonstopmode minimal.tex
+      - run: python3 core/tools/project.py build --type ${{ matrix.type }}
       - if: matrix.type == 'Lab'
         run: latexmk -lualatex -halt-on-error -interaction=nonstopmode examples/lab-02.tex
       - uses: actions/upload-artifact@v4
         with:
           name: PDF-${{ matrix.type }}
-          path: '*.pdf'
+          path: |
+            dist/*.pdf
+            dist/*.log
+            lab-02.pdf

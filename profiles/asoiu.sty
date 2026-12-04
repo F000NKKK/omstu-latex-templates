@@ -1,5 +1,7 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{profiles/asoiu}[2026/12/04 ASOIU local requirements]
-\RequirePackage{profiles/omstu}
-\ReportSetup{faculty={Факультет информационных технологий и компьютерных систем},department={Кафедра «Автоматизированные системы обработки информации и управления»}}
-\ReportBaseline{21pt}
+\ReportDeclareProfile{asoiu}{omstu}{%
+  \ReportSetup{faculty={Факультет информационных технологий и компьютерных систем},department={Кафедра «Автоматизированные системы обработки информации и управления»}}%
+  \ReportBaseline{21pt}%
+  \ReportHideFrontNumbers
+}
