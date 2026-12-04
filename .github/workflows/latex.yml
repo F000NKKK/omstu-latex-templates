@@ -22,8 +22,12 @@ jobs:
         with:
           submodules: recursive
           persist-credentials: false
+      - name: Install reference fonts and PDF tools
+        run: apt-get update && apt-get install -y --no-install-recommends fonts-liberation poppler-utils
       - run: python3 core/tools/project.py build --type ${{ matrix.type }}
       - run: python3 core/tools/project.py export --type ${{ matrix.type }}
+      - name: Check PDF layout
+        run: python3 core/tools/check_layout.py dist/*.pdf
       - name: Compile laboratory example
         if: matrix.type == 'Lab'
         run: latexmk -lualatex -halt-on-error -interaction=nonstopmode examples/lab-02.tex

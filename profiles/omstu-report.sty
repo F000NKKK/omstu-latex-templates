@@ -10,3 +10,12 @@
     \ReportSetFrontPages{title,assignment,review,abstract,contents}%
   }{}%
 }
+
+\ReportDeclareField{practice-name}{учебной практике}
+\ReportDeclareField{department-supervisor}{И. О. Фамилия}
+\ReportExtendType{Practice}{%
+  \ReportIfFeatureTF{omstu}{%
+    \ReportEnableFeature{practice}%
+    \ReportSetup{kind={Отчёт},subtitle={по \ReportField{practice-name}},supervisor-role={Руководитель от ОмГТУ}}%
+  }{}%
+}

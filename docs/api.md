@@ -18,3 +18,5 @@
 python3 core/tools/project.py export --type Thesis --profile asoiu --out dist
 python3 core/tools/project.py build --type Thesis --profile asoiu --out dist
 ```
+
+Для ВКР поле `supervisor` и `reviewer` заполняются полными ФИО. `consultants` может содержать дополнительные строки `\ReportDatedSignatureRow{должность}{ФИО}`. Для практики доступны `practice-name` и `department-supervisor`. Поле `code` содержит только шифр, без слова «Шифр».

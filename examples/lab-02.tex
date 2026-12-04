@@ -1,6 +1,6 @@
 % Compile from the repository root.
 \documentclass[type=Lab,profile=asoiu]{omstu-report}
-\ReportSetup{number={2},variant={3},discipline={Теория автоматического управления},topic={Исследование характеристик систем с типовыми структурами},group={ПЭ-221н},author={Студент},student-short={И. О. Фамилия},supervisor={Л. А. Денисова},supervisor-role={Профессор, д-р техн. наук},code={ЛР}}
+\ReportSetup{number={2},variant={3},discipline={Теория автоматического управления},topic={Исследование характеристик систем с типовыми структурами},group={ПЭ-000},author={Иванова Ивана Ивановича},student-short={И. И. Иванов},supervisor={И. О. Фамилия},supervisor-role={Профессор, д-р техн. наук},code={ЛР–02068999–[номер] ПЗ},program={Специальность 09.05.01 Применение и эксплуатация автоматизированных систем специального назначения}}
 \begin{document}
 \ReportFrontMatter
 \ReportIntroduction
@@ -12,7 +12,7 @@
 \reporttable{Параметры системы (вариант 3)}{tab:params}
 \reporttablesize
 \begin{tabularx}{\linewidth}{|X|c|c|}\hline
-Параметр & Обозначение & Значение\\\hline
+\textbf{Параметр} & \textbf{Обозначение} & \textbf{Значение}\\\hline
 Коэффициент передачи & $K$ & 0,1\\\hline
 Постоянная времени, с & $T$ & 2\\\hline
 Коэффициент обратной связи & $K_{\text{ос}}$ & 5\\\hline
@@ -27,6 +27,7 @@
 \draw[->] ([xshift=-18mm]s.west) node[left]{$x$}--(s);
 \draw[->](s)--(g);
 \draw[->](g)--++(22mm,0)node[right]{$y$};
+\fill ([xshift=10mm]g.east) circle (1.3pt);
 \draw[->]([xshift=10mm]g.east)|-(h.east);
 \draw[->](h.west)-|(s.south);
 \node[above left=0mm of s]{$+$};
@@ -48,7 +49,7 @@ h(t)=0{,}2(1-\exp(-t/4)).
 На рисунке~\ref{fig:step} приведён аналитически построенный график (не скриншот MATLAB).
 \begin{figure}[H]\centering
 \begin{tikzpicture}
-\begin{axis}[width=.9\linewidth,height=65mm,xlabel={$t$, с},ylabel={$h(t)$},grid=major,xmin=0,xmax=25,ymin=0,ymax=.22]
+\begin{axis}[width=.9\linewidth,height=65mm,xlabel={$t$, с},ylabel={$h(t)$},scaled ticks=false,tick label style={font=\fontsize{12}{14}\selectfont},label style={font=\fontsize{12}{14}\selectfont},grid=major,xmin=0,xmax=25,ymin=0,ymax=.22]
 \addplot[black,thick,domain=0:25,samples=100]{.2*(1-exp(-x/4))};
 \end{axis}
 \end{tikzpicture}

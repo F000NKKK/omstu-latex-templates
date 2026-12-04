@@ -1,10 +1,9 @@
-% OmSTU-specific title layout. Generic title scaffold and signature rows come from core.
+% Institution-specific title content; shared page and signature primitives are in core.
 \newcommand{\OmstuTitle}{%
   \begin{ReportTitlePage}
-  \ReportField{organization}\par\medskip
-  \ReportField{faculty}\par\ReportField{department}\par
-  \ReportIfFeatureTF{long}{\ReportField{program}\par}{}
   \ReportIfFeatureTF{thesis}{%
+    \ReportField{ministry}\par\ReportField{organization}\par\medskip
+    \ReportField{faculty}\par\ReportField{department}\par\ReportField{program}\par
     \medskip
     \begin{flushright}
     ДОПУСКАЕТСЯ К ЗАЩИТЕ\\
@@ -12,40 +11,51 @@
     \ReportField{head}\\
     «\rule{6mm}{.4pt}» \rule{22mm}{.4pt} \ReportField{year} г.
     \end{flushright}
-  }{}
-  \vfill
-  \textbf{\MakeUppercase{\ReportField{kind}}}\par
-  \ReportIfFeatureTF{long}{%
-    «\ReportField{topic}»\par
-    \ReportIfFeatureTF{thesis}{}{по дисциплине «\ReportField{discipline}»\par}
-    \ReportField{subtitle}\par
-    \ReportField{code}\par
   }{%
-    \ReportField{subtitle}\par
-    по дисциплине «\ReportField{discipline}»\par
-    студента группы \ReportField{group}\par
-    \ReportField{author}\par\medskip
-    Тема: «\ReportField{topic}»\par
+    \ReportIfFeatureTF{practice}{\ReportField{ministry}\par}{}%
+    \ReportIfFeatureTF{coursework-review}{\ReportField{organization}\par}{\ReportField{organization-short}\par}%
+    \ReportField{department}\par
+  }%
+  \vfill
+  \textbf{\MakeUppercase{\ReportField{kind}}}\par\medskip
+  \ReportIfFeatureTF{thesis}{%
+    «\ReportField{topic}»\par
+    Шифр \ReportField{code}\par
+  }{%
+    \ReportIfFeatureTF{coursework-review}{«\ReportField{topic}»\par}{\ReportField{subtitle}\par}%
+    \ReportIfFeatureTF{practice}{}{по дисциплине «\ReportField{discipline}»\par}%
+    студента \ReportField{author} группы \ReportField{group}\par\medskip
+    \ReportIfFeatureTF{coursework-review}{}{\ReportIfFeatureTF{practice}{}{Тема: «\ReportField{topic}»\par}}%
     \edef\OmstuVariant{\ReportField{variant}}%
-    \ifx\OmstuVariant\empty\else Вариант № \OmstuVariant\par\fi
-    \ReportField{code}\par
-  }
+    \ifx\OmstuVariant\empty\else Вариант №~\OmstuVariant\par\fi
+    Пояснительная записка\par
+    Шифр \ReportField{code}\par
+    \ReportField{program}\par
+  }%
   \vfill
   \raggedright
-  \begin{tabularx}{\linewidth}{@{}X c >{\raggedleft\arraybackslash}p{.34\linewidth}@{}}
-  \ReportIfFeatureTF{long}{\ReportSignatureRow{Обучающийся гр. \ReportField{group}}{\ReportField{student-short}}}{}
-  \ReportSignatureRow{\ReportField{supervisor-role}}{\ReportField{supervisor}}
-  \ReportIfFeatureTF{long}{%
-    \ReportIfFeatureTF{thesis}{\ReportSignatureRow{Нормоконтролёр}{\ReportField{reviewer}}}{\ReportSignatureRow{К защите}{\ReportField{supervisor}}}%
-  }{\ReportSignatureRow{Студент}{\ReportField{student-short}}}
-  \end{tabularx}\par
+  \ReportIfFeatureTF{thesis}{%
+    \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X >{\centering\arraybackslash}p{24mm} >{\centering\arraybackslash}p{28mm}@{}}
+    \ReportDatedSignatureRow{Обучающийся гр. \ReportField{group}}{\ReportField{author}}
+    \ReportDatedSignatureRow{\ReportField{supervisor-role}}{\ReportField{supervisor}}
+    \ReportField{consultants}
+    \ReportDatedSignatureRow{Нормоконтролёр}{\ReportField{reviewer}}
+    \end{tabularx}\par
+  }{%
+    \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X c >{\raggedleft\arraybackslash}p{.29\linewidth}@{}}
+    \ReportSignatureRow{\ReportField{supervisor-role}}{\ReportField{supervisor}}
+    \ReportIfFeatureTF{practice}{\ReportSignatureRow{Руководитель от кафедры}{\ReportField{department-supervisor}}}{}
+    \ReportSignatureRow{Студент}{\ReportField{student-short}}
+    \ReportIfFeatureTF{coursework-review}{\ReportSignatureRow{К защите:}{\ReportField{supervisor}}}{}
+    \end{tabularx}\par
+  }%
   \ReportIfFeatureTF{coursework-review}{%
     \medskip
     \begin{tabularx}{\linewidth}{|Y|Y|Y|}
-    \hline Выполнение и подготовка, баллы & Защита, баллы & Итог, баллы\\\hline
+    \hline Выполнение и подготовка к защите, баллы & Защита, баллы & Итоговый рейтинг, баллы\\\hline
     \rule{0pt}{8mm}& &\\\hline
     \end{tabularx}\par
     Оценка: \rule{45mm}{.4pt}\par
-  }{}
+  }{}%
   \end{ReportTitlePage}
 }
