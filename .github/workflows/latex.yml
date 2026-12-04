@@ -30,7 +30,9 @@ jobs:
         run: python3 core/tools/check_layout.py dist/*.pdf
       - name: Compile laboratory example
         if: matrix.type == 'Lab'
-        run: latexmk -lualatex -halt-on-error -interaction=nonstopmode examples/lab-02.tex
+        run: |
+          latexmk -lualatex -halt-on-error -interaction=nonstopmode examples/lab-02.tex
+          python3 core/tools/check_layout.py lab-02.pdf
       - name: Prepare downloadable files
         shell: bash
         run: |
