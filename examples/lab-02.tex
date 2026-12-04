@@ -1,0 +1,71 @@
+% Compile from the repository root.
+\documentclass{core/gost-report}
+\usepackage{profiles/omstu-report}
+\OmstuUseType{Lab}
+\ReportSetup{number={2},variant={3},discipline={Теория автоматического управления},topic={Исследование характеристик систем с типовыми структурами},group={ПЭ-221н},author={Студент},student-short={И. О. Фамилия},supervisor={Л. А. Денисова},supervisor-role={Профессор, д-р техн. наук},code={ЛР}}
+\begin{document}
+\OmstuBeginFrontMatter\OmstuTitle\ReportContents\OmstuEndFrontMatter
+\ReportIntroduction
+Цель работы — изучение типовых соединений звеньев и эквивалентных преобразований структурных схем.
+\section{Математическая модель}
+\subsection{Исходные данные}
+Параметры первого задания варианта 3 приведены в таблице~\ref{tab:params}, схема — на рисунке~\ref{fig:scheme}.
+\begin{table}[H]
+\reporttable{Параметры системы (вариант 3)}{tab:params}
+\reporttablesize
+\begin{tabularx}{\linewidth}{|X|c|c|}\hline
+Параметр & Обозначение & Значение\\\hline
+Коэффициент передачи & $K$ & 0,1\\\hline
+Постоянная времени, с & $T$ & 2\\\hline
+Коэффициент обратной связи & $K_{\text{ос}}$ & 5\\\hline
+Знак обратной связи & $+$ & положительная\\\hline
+\end{tabularx}
+\end{table}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>=Latex,block/.style={draw,minimum width=24mm,minimum height=12mm},sum/.style={draw,circle,minimum size=7mm,inner sep=0pt}]
+\node[sum](s){};
+\node[block,right=15mm of s](g){$\frac{K}{Ts+1}$};
+\node[block,below=12mm of g](h){$K_{\text{ос}}$};
+\draw[->] ([xshift=-18mm]s.west) node[left]{$x$}--(s);
+\draw[->](s)--(g);
+\draw[->](g)--++(22mm,0)node[right]{$y$};
+\draw[->]([xshift=10mm]g.east)|-(h.east);
+\draw[->](h.west)-|(s.south);
+\node[above left=0mm of s]{$+$};
+\node[below left=0mm of s]{$+$};
+\end{tikzpicture}
+\caption{Структурная схема системы с положительной обратной связью}\label{fig:scheme}
+\end{figure}
+\subsection{Расчёт передаточной функции}
+\begin{equation}\label{eq:transfer}
+W_{\text{э}}(s)=\frac{K}{Ts+1-KK_{\text{ос}}}
+=\frac{0{,}1}{2s+0{,}5}
+=\frac{0{,}2}{4s+1}.
+\end{equation}
+\section{Результаты расчёта}
+Переходная функция при единичном скачке:
+\begin{equation}
+h(t)=0{,}2(1-\exp(-t/4)).
+\end{equation}
+На рисунке~\ref{fig:step} приведён аналитически построенный график (не скриншот MATLAB).
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[width=.9\linewidth,height=65mm,xlabel={$t$, с},ylabel={$h(t)$},grid=major,xmin=0,xmax=25,ymin=0,ymax=.22]
+\addplot[black,thick,domain=0:25,samples=100]{.2*(1-exp(-x/4))};
+\end{axis}
+\end{tikzpicture}
+\caption{Переходная характеристика эквивалентного звена}\label{fig:step}
+\end{figure}
+\ReportConclusion
+Эквивалентное звено имеет коэффициент передачи 0,2 и постоянную времени 4 с.
+\ReportSources
+\begin{enumerate}
+\item Денисова Л. А., Маркова М. П. Исследование систем автоматического управления в среде MATLAB/Simulink : учеб. пособие. – Омск : Изд-во ОмГТУ, 2021.
+\end{enumerate}
+\ReportAppendix{Пример программного расчёта}
+\begin{lstlisting}[language=Matlab]
+W = tf(0.2,[4 1]);
+step(W);
+grid on;
+\end{lstlisting}
+\end{document}

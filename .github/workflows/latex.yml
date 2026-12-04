@@ -1,0 +1,22 @@
+name: Compile academic document types
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    container: texlive/texlive:latest
+    strategy:
+      fail-fast: false
+      matrix:
+        type: [Thesis, Coursework, Courseproject, Lab, Calculation, Practice, Research]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          token: ${{ secrets.CORE_READ_TOKEN || github.token }}
+      - name: Select document type
+        run: printf '\\OmstuUseType{%s}\n' '${{ matrix.type }}' > config/document-type.tex
+      - run: latexmk -lualatex -halt-on-error -interaction=nonstopmode main.tex
+      - if: matrix.type == 'Lab'
+        run: latexmk -lualatex -halt-on-error -interaction=nonstopmode examples/lab-02.tex
