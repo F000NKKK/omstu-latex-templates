@@ -1,0 +1,15 @@
+\newcommand{\OmstuForm}[3]{\IfFileExists{#1}{\ReportExternalPages{#1}}{\clearpage\ReportCenteredHeading{#2}#3\par\clearpage}}
+\newcommand{\OmstuFrontMatter}{%
+\OmstuBeginFrontMatter
+\OmstuTitle
+\ifOmstuAssignment
+\OmstuForm{config/assignment.pdf}{Задание}{\input{content/assignment}}
+\fi
+\ifOmstuReview
+\OmstuForm{config/review.pdf}{Отзыв}{\input{content/review}}
+\fi
+\ifOmstuAbstract\input{content/abstract}\fi
+\ReportContents
+\OmstuEndFrontMatter
+\ifOmstuGlossary\input{content/glossary}\fi
+}

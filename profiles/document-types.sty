@@ -1,0 +1,18 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{profiles/document-types}[2026/12/04 Document composition]
+\newif\ifOmstuLong
+\newif\ifOmstuThesis
+\newif\ifOmstuReview
+\newif\ifOmstuAssignment
+\newif\ifOmstuAbstract
+\newif\ifOmstuGlossary
+\newcommand{\OmstuResetType}{\OmstuLongfalse\OmstuThesisfalse\OmstuReviewfalse\OmstuAssignmentfalse\OmstuAbstractfalse\OmstuGlossaryfalse\ReportSetup{subtitle={}}}
+\newcommand{\OmstuLongType}{\OmstuLongtrue\OmstuAssignmenttrue\OmstuAbstracttrue\OmstuGlossarytrue\ReportSetup{subtitle={Пояснительная записка}}}
+\newcommand{\OmstuTypeThesis}{\OmstuLongType\OmstuThesistrue\ReportSetup{kind={Выпускная квалификационная работа}}}
+\newcommand{\OmstuTypeCoursework}{\OmstuLongType\OmstuReviewtrue\ReportSetup{kind={Курсовая работа}}}
+\newcommand{\OmstuTypeCourseproject}{\OmstuTypeCoursework\ReportSetup{kind={Курсовой проект}}}
+\newcommand{\OmstuTypeLab}{\ReportSetup{kind={Отчёт},subtitle={по лабораторной работе № \ReportField{number}}}}
+\newcommand{\OmstuTypeCalculation}{\ReportSetup{kind={Расчётно-графическая работа}}}
+\newcommand{\OmstuTypePractice}{\ReportSetup{kind={Отчёт о практике}}}
+\newcommand{\OmstuTypeResearch}{\ReportSetup{kind={Отчёт о научно-исследовательской работе}}\OmstuAbstracttrue\OmstuGlossarytrue}
+\newcommand{\OmstuUseType}[1]{\OmstuResetType\ifcsname OmstuType#1\endcsname\csname OmstuType#1\endcsname\else\PackageError{document-types}{Unknown document type #1}{Use Thesis, Coursework, Courseproject, Lab, Calculation, Practice, Research}\fi}
