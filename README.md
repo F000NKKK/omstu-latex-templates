@@ -22,6 +22,6 @@ latexmk -lualatex -halt-on-error main.tex
 
 `python3 core/tools/project.py export --type Thesis --profile asoiu` создаёт самостоятельный ZIP в dist/ и материализует общие заготовки. `python3 core/tools/project.py build --type Thesis` собирает PDF. Инструмент читает report-project.json, одинаковый для любого расширения. В Overleaf импортируйте ZIP, выберите LuaLaTeX и main.tex. [Готовый снимок overleaf](https://github.com/F000NKKK/omstu-latex-templates/archive/refs/heads/overleaf.zip) содержит ядро без submodule; master — источник разработки.
 
-При обновлении переименованной зависимости: `git submodule sync --recursive && git submodule update --init --recursive`. Оба репозитория приватные. CI master требует секрет CORE_READ_TOKEN с доступом на чтение обоих репозиториев; не добавляйте токен в файлы. Снимок overleaf тестируется без этого секрета.
+При обновлении переименованной зависимости: `git submodule sync --recursive && git submodule update --init --recursive`. Ядро публичное; CI использует стандартный GITHUB_TOKEN для доступа к текущему репозиторию, дополнительный секрет CORE_READ_TOKEN не нужен. Если ядро снова станет приватным, потребуется отдельная настройка доступа. Снимок overleaf содержит ядро и не требует доступа к зависимости.
 
 [Нормативная база](docs/requirements.md) · [API](docs/api.md) · [Архитектура](docs/architecture.md). Пример `examples/lab-02.tex` показывает формулы, таблицы и аналитический график. Официальные формы задания и отзыва загружайте отдельно. Полный нормоконтроль не заменяется успешной сборкой.
