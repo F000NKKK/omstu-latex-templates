@@ -38,6 +38,9 @@ jobs:
           esac
           python3 core/tools/check_layout.py "dist/$stem.pdf"
           python3 core/tools/check_template.py "dist/$stem.pdf" --type "$kind" "${args[@]}" --log "dist/$stem.log"
+          case "$kind" in
+            Thesis|Coursework|Courseproject) python3 tools/check_title.py "dist/$stem.pdf" --type "$kind";;
+          esac
       - name: Validate university profile
         shell: bash
         run: |
@@ -51,6 +54,9 @@ jobs:
           esac
           python3 core/tools/check_layout.py "profile-check/$stem.pdf"
           python3 core/tools/check_template.py "profile-check/$stem.pdf" --type "$kind" "${args[@]}" --log "profile-check/$stem.log"
+          case "$kind" in
+            Thesis|Coursework|Courseproject) python3 tools/check_title.py "profile-check/$stem.pdf" --type "$kind";;
+          esac
       - name: Compile laboratory example
         if: matrix.type == 'Lab'
         run: |
