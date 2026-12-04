@@ -33,3 +33,7 @@ Git submodules могут не подгружаться при синхрони�
 `examples/lab-02.tex` — самостоятельный пример на данных первого задания ЛР2: таблица, TikZ-схема, расчёт, аналитический график, листинг. Не копия полного исходного отчёта. Из корня: `latexmk -lualatex -halt-on-error examples/lab-02.tex`.
 
 GitHub Actions проверяет 7 типов документов. Для доступа к приватному submodule при необходимости создайте repository secret `CORE_READ_TOKEN` (fine-grained PAT с Contents: Read-only на оба репозитория). Не добавляйте токен в файлы.
+
+## Готовая ветка Overleaf
+
+[Скачать ZIP ветки overleaf](https://github.com/F000NKKK/omstu-latex-templates/archive/refs/heads/overleaf.zip). В ней включено ядро. Исходной веткой остаётся master. Снимок обновляется отдельно; используйте tools/export.py для экспорта последней локальной версии.

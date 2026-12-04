@@ -1,0 +1,7 @@
+# Интерфейс для генераторов отчётов
+
+Один проект = конфигурация + содержимое + закреплённое ядро. Не генерируйте оформление заново. `config/document-type.tex` содержит вызов `\OmstuUseType{Lab}` (варианты Thesis, Coursework, Courseproject, Lab, Calculation, Practice, Research). `config/metadata.tex` содержит `\ReportSetup{key={value}, ...}`. Общие поля: organization, faculty, department, program, kind, subtitle, topic, code, discipline, author, student-short, group, supervisor, supervisor-role, head, reviewer, number, variant, deadline, city, year. Значения — LaTeX; при генерации из обычного текста экранируйте специальные символы. Не изменяйте styles/ и profiles/ ради одного отчёта.
+
+Состав: `components/frontmatter.tex` выбирает общие страницы по флагам. Для особых заданий после `\OmstuUseType` можно включить `\OmstuAssignmenttrue`, `\OmstuAbstracttrue`, `\OmstuGlossarytrue`, `\OmstuReviewtrue` или соответствующие false. `content/assignment.tex` и review.tex — текстовые заготовки, `config/assignment.pdf` и review.pdf — приоритетные официальные формы. `content/body.tex` содержит обычные section/subsection, equation, figure, table; остальные общие файлы: introduction, conclusion, references, appendices. ВКР и курсовые используют одну пояснительную записку, отличия — допуск/нормоконтроль или отзыв/баллы. Типы ВКР (БР, ДР, ДП, МР) задаются шифром и параметрами задания, а не копированием всех стилей.
+
+`python tools/export.py Thesis` формирует переносимый ZIP. Для будущего приложения это удобная точка входа; API метаданных является предварительным (v0.2).
