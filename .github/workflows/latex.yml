@@ -12,6 +12,10 @@ jobs:
       - uses: actions/checkout@v4
       - run: printf '\\OmstuUseType{%s}\n' '${{ matrix.type }}' > config/document-type.tex
       - run: latexmk -lualatex -halt-on-error -interaction=nonstopmode main.tex
+      - name: Test minimal class API
+        run: |
+          printf '\\documentclass[type=%s,profile=asoiu]{omstu-report}\n\\input{config/metadata}\n\\OmstuBuild\n' '${{ matrix.type }}' > minimal.tex
+          latexmk -lualatex -halt-on-error -interaction=nonstopmode minimal.tex
       - if: matrix.type == 'Lab'
         run: latexmk -lualatex -halt-on-error -interaction=nonstopmode examples/lab-02.tex
       - uses: actions/upload-artifact@v4

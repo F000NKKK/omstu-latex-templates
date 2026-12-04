@@ -1,7 +1,7 @@
 # OmSTU templates — portable Overleaf snapshot
 
-Эта ветка — собранная копия исходников из master с включённым ядром. Редактировать framework следует в master и в исходном репозитории ядра, а не здесь. Ядро: ba7d995a570bce65877e50f955647132a3e6d36a.
+Собранная копия master с включённым ядром. Источники: master cec3686741257c5ec592a5c58c12a1fbab1c88a5, core 1fc6c229abef162bc784061250bea44fc3beb5f4. Редактируйте framework в master, этот снимок предназначен для Overleaf.
 
-Скачайте ZIP этой ветки, загрузите в Overleaf, выберите LuaLaTeX и main.tex. В config/document-type.tex переключается тип документа, в config/metadata.tex задаются реквизиты. Содержимое — в content/. Демонстрация: examples/lab-02.tex.
+Компилятор LuaLaTeX, главный файл main.tex. Тип работы — config/document-type.tex, реквизиты — config/metadata.tex, содержание — content/. Пример: examples/lab-02.tex.
 
-Ветка представляет снимок конкретной версии, не синхронизируется автоматически с master. Официальные бланки задания/отзыва следует загружать отдельно.
+Минимальный вход: `\documentclass[type=Thesis,profile=asoiu]{omstu-report}` + `\input{config/metadata}` + `\OmstuBuild` (каждая команда на своей строке). См. docs/architecture.md. Подписанные официальные бланки загружаются отдельно. Снимок обновляется отдельно от master.

@@ -21,6 +21,7 @@ with tempfile.TemporaryDirectory() as temp:
     shutil.copy2(ROOT / "core/gost-report.cls", d / "core/gost-report.cls")
     shutil.copytree(ROOT / "core/styles", d / "core/styles")
     shutil.copy2(ROOT / "main.tex", d / "main.tex")
+    shutil.copy2(ROOT / "omstu-report.cls", d / "omstu-report.cls")
     shutil.copy2(ROOT / ".latexmkrc", d / ".latexmkrc")
     (d / "config/document-type.tex").write_text("\\OmstuUseType{" + args.type + "}\n", encoding="utf-8")
     with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as z:
