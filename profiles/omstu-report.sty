@@ -1,17 +1,12 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{profiles/omstu-report}[2026/12/04 Academic report API]
-\RequirePackage{profiles/omstu}
-\RequirePackage{profiles/document-types}
+\ProvidesPackage{profiles/omstu-report}[2026/12/04 OmSTU extension]
 \input{components/titlepage.tex}
-\input{components/frontmatter.tex}
-\newcommand{\OmstuDeclareProfile}[3]{%
-  \expandafter\newcommand\csname OmstuProfile@#1\endcsname{%
-    \if\relax\detokenize{#2}\relax\else\csname OmstuProfile@#2\endcsname\fi
-    #3}}
-\OmstuDeclareProfile{omstu}{}{}
-\OmstuDeclareProfile{asoiu}{omstu}{\RequirePackage{profiles/asoiu}}
-\OmstuDeclareProfile{lab-legacy}{asoiu}{\RequirePackage{profiles/lab-legacy}}
-\newcommand{\OmstuUseProfile}[1]{\csname OmstuProfile@#1\endcsname}
-\newcommand{\OmstuBeginFrontMatter}{\pagestyle{empty}}
-\newcommand{\OmstuEndFrontMatter}{\pagestyle{fancy}}
-\newcommand{\OmstuBuild}{\input{components/document}}
+\RequirePackage{profiles/omstu}
+\RequirePackage{profiles/asoiu}
+% Only the institution-specific deviation from the generic coursework type.
+\ReportExtendType{Coursework}{%
+  \ReportIfFeatureTF{omstu}{%
+    \ReportEnableFeature{coursework-review}%
+    \ReportSetFrontPages{title,assignment,review,abstract,contents}%
+  }{}%
+}

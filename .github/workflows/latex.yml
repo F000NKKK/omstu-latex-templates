@@ -15,8 +15,10 @@ jobs:
         with:
           submodules: recursive
           token: ${{ secrets.CORE_READ_TOKEN || github.token }}
-      - name: Select document type
-        run: printf '\\OmstuUseType{%s}\n' '${{ matrix.type }}' > config/document-type.tex
-      - run: latexmk -lualatex -halt-on-error -interaction=nonstopmode main.tex
+      - run: python3 core/tools/project.py build --type ${{ matrix.type }}
       - if: matrix.type == 'Lab'
         run: latexmk -lualatex -halt-on-error -interaction=nonstopmode examples/lab-02.tex
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PDF-${{ matrix.type }}
+          path: dist/*.pdf

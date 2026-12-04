@@ -1,57 +1,51 @@
-\newcommand{\OmstuSignRow}[2]{#1 & \rule{18mm}{.4pt} & #2\\[4mm]}
-\newcommand{\OmstuTitle}{\clearpage\thispagestyle{empty}
-\begingroup\setlength{\parindent}{0pt}\setstretch{1}\centering
-\ReportField{organization}\par\medskip
-\ReportField{faculty}\par\ReportField{department}\par
-\ifOmstuLong\ReportField{program}\par\fi
-\ifOmstuThesis
-\medskip
-\begin{flushright}
-ДОПУСКАЕТСЯ К ЗАЩИТЕ\\
-Заведующий кафедрой \rule{15mm}{.4pt}\\
-\ReportField{head}\\
-«\rule{6mm}{.4pt}» \rule{22mm}{.4pt} \ReportField{year} г.
-\end{flushright}
-\fi
-\vfill
-\textbf{\MakeUppercase{\ReportField{kind}}}\par
-\ifOmstuLong
-«\ReportField{topic}»\par
-\ifOmstuThesis\else по дисциплине «\ReportField{discipline}»\par\fi
-\ReportField{subtitle}\par
-\ReportField{code}\par
-\else
-\ReportField{subtitle}\par
-по дисциплине «\ReportField{discipline}»\par
-студента группы \ReportField{group}\par
-\ReportField{author}\par\medskip
-Тема: «\ReportField{topic}»\par
-\edef\OmstuVariant{\ReportField{variant}}\ifx\OmstuVariant\empty\else Вариант № \OmstuVariant\par\fi
-\ReportField{code}\par
-\fi
-\vfill
-\raggedright
-\begin{tabularx}{\linewidth}{@{}X c r@{}}
-\ifOmstuLong
-Обучающийся гр. \ReportField{group} & \rule{18mm}{.4pt} & \ReportField{student-short}\\[4mm]
-\fi
-\OmstuSignRow{\ReportField{supervisor-role}}{\ReportField{supervisor}}
-\ifOmstuLong
-\ifOmstuThesis
-\OmstuSignRow{Нормоконтролёр}{\ReportField{reviewer}}
-\else
-\OmstuSignRow{К защите}{\ReportField{supervisor}}
-\fi
-\else
-\OmstuSignRow{Студент}{\ReportField{student-short}}
-\fi
-\end{tabularx}\par
-\ifOmstuReview
-\medskip
-\begin{tabularx}{\linewidth}{|Y|Y|Y|}
-\hline Выполнение и подготовка, баллы & Защита, баллы & Итог, баллы\\\hline
-\rule{0pt}{8mm}& &\\\hline
-\end{tabularx}\par
-Оценка: \rule{45mm}{.4pt}\par
-\fi
-\vfill\centering\ReportField{city}\space\ReportField{year}\par\endgroup\clearpage}
+% OmSTU-specific title layout. Generic title scaffold and signature rows come from core.
+\newcommand{\OmstuTitle}{%
+  \begin{ReportTitlePage}
+  \ReportField{organization}\par\medskip
+  \ReportField{faculty}\par\ReportField{department}\par
+  \ReportIfFeatureTF{long}{\ReportField{program}\par}{}
+  \ReportIfFeatureTF{thesis}{%
+    \medskip
+    \begin{flushright}
+    ДОПУСКАЕТСЯ К ЗАЩИТЕ\\
+    Заведующий кафедрой \rule{15mm}{.4pt}\\
+    \ReportField{head}\\
+    «\rule{6mm}{.4pt}» \rule{22mm}{.4pt} \ReportField{year} г.
+    \end{flushright}
+  }{}
+  \vfill
+  \textbf{\MakeUppercase{\ReportField{kind}}}\par
+  \ReportIfFeatureTF{long}{%
+    «\ReportField{topic}»\par
+    \ReportIfFeatureTF{thesis}{}{по дисциплине «\ReportField{discipline}»\par}
+    \ReportField{subtitle}\par
+    \ReportField{code}\par
+  }{%
+    \ReportField{subtitle}\par
+    по дисциплине «\ReportField{discipline}»\par
+    студента группы \ReportField{group}\par
+    \ReportField{author}\par\medskip
+    Тема: «\ReportField{topic}»\par
+    \edef\OmstuVariant{\ReportField{variant}}%
+    \ifx\OmstuVariant\empty\else Вариант № \OmstuVariant\par\fi
+    \ReportField{code}\par
+  }
+  \vfill
+  \raggedright
+  \begin{tabularx}{\linewidth}{@{}X c >{\raggedleft\arraybackslash}p{.34\linewidth}@{}}
+  \ReportIfFeatureTF{long}{\ReportSignatureRow{Обучающийся гр. \ReportField{group}}{\ReportField{student-short}}}{}
+  \ReportSignatureRow{\ReportField{supervisor-role}}{\ReportField{supervisor}}
+  \ReportIfFeatureTF{long}{%
+    \ReportIfFeatureTF{thesis}{\ReportSignatureRow{Нормоконтролёр}{\ReportField{reviewer}}}{\ReportSignatureRow{К защите}{\ReportField{supervisor}}}%
+  }{\ReportSignatureRow{Студент}{\ReportField{student-short}}}
+  \end{tabularx}\par
+  \ReportIfFeatureTF{coursework-review}{%
+    \medskip
+    \begin{tabularx}{\linewidth}{|Y|Y|Y|}
+    \hline Выполнение и подготовка, баллы & Защита, баллы & Итог, баллы\\\hline
+    \rule{0pt}{8mm}& &\\\hline
+    \end{tabularx}\par
+    Оценка: \rule{45mm}{.4pt}\par
+  }{}
+  \end{ReportTitlePage}
+}

@@ -1,0 +1,14 @@
+{
+  "class": "omstu-report",
+  "type": "Lab",
+  "profile": "asoiu",
+  "core": "core",
+  "include": [
+    "omstu-report.cls",
+    "profiles",
+    "components",
+    "config",
+    "content",
+    ".latexmkrc"
+  ]
+}

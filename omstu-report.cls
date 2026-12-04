@@ -1,17 +1,7 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{omstu-report}[2026/12/04 v0.3 Academic reports]
-\RequirePackage{kvoptions}
-\SetupKeyvalOptions{family=omstuclass,prefix=omstuclass@}
-\DeclareStringOption[Lab]{type}
-\DeclareStringOption[asoiu]{profile}
-\DeclareDefaultOption{\PassOptionsToClass{\CurrentOption}{core/gost-report}}
-\ProcessKeyvalOptions*
+\ProvidesClass{omstu-report}[2026/12/04 v0.4 OmSTU extension]
+% Thin convenience class: all option parsing and selection belong to the core.
+\PassOptionsToClass{extension=profiles/omstu-report,profile=asoiu,type=Lab}{core/gost-report}
+\DeclareOption*{\PassOptionsToClass{\CurrentOption}{core/gost-report}}
+\ProcessOptions*\relax
 \LoadClass{core/gost-report}
-\RequirePackage{profiles/omstu-report}
-\edef\OmstuSelectedProfile{\omstuclass@profile}
-\ifcsname OmstuProfile@\OmstuSelectedProfile\endcsname
-  \csname OmstuProfile@\OmstuSelectedProfile\endcsname
-\else
-  \ClassError{omstu-report}{Unknown profile \OmstuSelectedProfile}{Use omstu, asoiu, or lab-legacy.}
-\fi
-\expandafter\OmstuUseType\expandafter{\omstuclass@type}
